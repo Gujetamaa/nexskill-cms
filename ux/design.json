@@ -1,0 +1,387 @@
+{
+  "version": "1.0",
+  "project": "NexSkill LMS",
+  "description": "High-level design language and component guidelines to replicate the reference dashboard look and feel.",
+  "design_principles": [
+    "Prioritize clarity and calm: low-noise surfaces, generous whitespace, and limited color accents.",
+    "Drive focus with hierarchy: bold dark headings, mid-tone body text, soft backgrounds, and strong brand accents used sparingly.",
+    "Leverage soft geometry: large rounded rectangles, circular avatars, and pill-shaped controls for a friendly but premium feel.",
+    "Maintain visual consistency: 8px spacing grid, consistent radii, and repeatable card structures across all modules.",
+    "Signal interactivity clearly: subtle elevation, brand-colored strokes, hover shadows, and clear iconography for clickable elements.",
+    "Optimize for dashboards: medium information density with strong grouping into sections and cards, each with a single primary KPI or task."
+  ],
+  "foundations": {
+    "layout": {
+      "page_max_width": 1440,
+      "outer_margin": 32,
+      "section_gap": 32,
+      "card_gap": 24,
+      "grid_system": "12-column layout for desktop with fixed-width left sidebar and fluid content area.",
+      "content_structure": "Left vertical navigation, right main workspace composed of horizontal bands (Live + Search, Courses, Progress + Popular content)."
+    },
+    "spacing_scale": {
+      "unit": 4,
+      "tokens": {
+        "xs": 4,
+        "sm": 8,
+        "md": 12,
+        "lg": 16,
+        "xl": 24,
+        "2xl": 32,
+        "3xl": 40,
+        "4xl": 48
+      },
+      "usage": {
+        "card_padding": "Use 24px internal padding for primary cards; 16px for compact list items and controls.",
+        "section_padding": "Use 32px from page edge to content blocks and 32px vertical spacing between major sections.",
+        "element_spacing": "Use 8–16px spacing between related elements inside cards (title → subtitle → meta → controls)."
+      }
+    },
+    "radii": {
+      "tokens": {
+        "none": 0,
+        "sm": 8,
+        "md": 12,
+        "lg": 16,
+        "xl": 20,
+        "2xl": 24,
+        "pill": 999
+      },
+      "usage": {
+        "app_shell": "Apply 32px–40px outer radius to the main white container inside the gradient background (can be treated as 2xl+).",
+        "cards": "Use 24px radius on all primary cards (courses, progress, popular lectures).",
+        "inputs_and_buttons": "Use 999px pill radius for search fields, buttons, chips, and avatar outlines.",
+        "side_nav": "Use 12–16px radius for the active nav indicator pill."
+      }
+    },
+    "shadows_and_blur": {
+      "elevations": {
+        "card": "0 18px 45px rgba(15, 35, 95, 0.08)",
+        "floating_chip": "0 12px 30px rgba(20, 46, 130, 0.12)",
+        "button_primary": "0 12px 24px rgba(35, 76, 200, 0.35)"
+      },
+      "frosted_effect": "Use subtle inner gradients and very light blur-style gradients on course cards and progress cards to create a soft, semi-glass appearance. Avoid hard borders; rely on light shadows and gradients."
+    },
+    "colors": {
+      "brand": {
+        "primary": "#304DB5",
+        "primary_light": "#5E7BFF",
+        "primary_soft": "#E0E5FF",
+        "primary_dark": "#152457"
+      },
+      "background": {
+        "app_outer": "#E8ECFD",
+        "app_gradient": "radial-gradient(circle at top left, #E7F0FF 0%, #F9F0FF 45%, #E3F4FF 100%)",
+        "shell": "#FFFFFF",
+        "card": "#FFFFFF",
+        "card_tinted": "linear-gradient(135deg, rgba(232,238,255,0.95) 0%, rgba(255,236,249,0.9) 100%)",
+        "sidebar": "#FFFFFF"
+      },
+      "text": {
+        "primary": "#111827",
+        "secondary": "#5F6473",
+        "muted": "#9CA3B5",
+        "inverse": "#FFFFFF",
+        "link": "#304DB5"
+      },
+      "stroke_and_dividers": {
+        "soft_divider": "#EDF0FB",
+        "card_stroke_soft": "rgba(255,255,255,0.4)",
+        "avatar_active_ring": "#304DB5",
+        "avatar_inner_ring": "#FFFFFF"
+      },
+      "status": {
+        "success": "#22C55E",
+        "warning": "#F97316",
+        "danger": "#EF4444",
+        "info": "#38BDF8"
+      },
+      "data_visualization": {
+        "chart_primary": "#5E7BFF",
+        "chart_secondary": "#C3CCFF",
+        "chart_tertiary": "#F5C7FF",
+        "chart_background": "#F5F7FF"
+      }
+    },
+    "typography": {
+      "font_family_stack": "\"Inter\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", system-ui, sans-serif",
+      "scale": {
+        "display": {
+          "font_size": 32,
+          "line_height": 1.25,
+          "font_weight": 700
+        },
+        "h1": {
+          "font_size": 24,
+          "line_height": 1.3,
+          "font_weight": 700
+        },
+        "h2": {
+          "font_size": 20,
+          "line_height": 1.35,
+          "font_weight": 600
+        },
+        "h3": {
+          "font_size": 16,
+          "line_height": 1.35,
+          "font_weight": 600
+        },
+        "body": {
+          "font_size": 14,
+          "line_height": 1.5,
+          "font_weight": 400
+        },
+        "body_bold": {
+          "font_size": 14,
+          "line_height": 1.5,
+          "font_weight": 600
+        },
+        "caption": {
+          "font_size": 12,
+          "line_height": 1.4,
+          "font_weight": 400
+        },
+        "overline": {
+          "font_size": 11,
+          "letter_spacing": 0.06,
+          "font_weight": 500
+        }
+      },
+      "usage": {
+        "page_titles": "Use 24px–32px bold (h1/display) for section headers like 'My courses', 'My progress', and 'Popular lectures'.",
+        "card_titles": "Use 16px–18px semi-bold for card titles (course names, widgets headings).",
+        "body_copy": "Use 14px regular for descriptions, labels, and metadata.",
+        "meta_text": "Use 12px for supporting info (timestamps, durations, counts).",
+        "alignment": "Left-align all content; reserve center alignment for charts or single KPI numbers."
+      }
+    },
+    "iconography": {
+      "style": "Outlined, 1.5px–2px stroke weight, rounded corners, matching brand blue and neutral gray palette.",
+      "size_tokens": {
+        "sm": 16,
+        "md": 20,
+        "lg": 24
+      },
+      "usage": {
+        "sidebar": "Use 20px outlined icons to the left of each nav label.",
+        "controls": "Use 16px icons inside circular or pill buttons (play, dropdown arrows, chevrons)."
+      }
+    }
+  },
+  "components": {
+    "app_shell": {
+      "description": "Primary desktop canvas housing the LMS experience.",
+      "structure": "Full-viewport gradient background with a centered white shell. Inside the shell, use a fixed-width left sidebar and fluid right content column.",
+      "layout": {
+        "shell_padding": 32,
+        "sidebar_width": 230,
+        "content_horizontal_padding": 32,
+        "content_vertical_padding": 32
+      }
+    },
+    "sidebar_navigation": {
+      "description": "Vertical navigation rail on the left holding logo, nav items, and user profile.",
+      "sections": [
+        "Logo and product name at the top.",
+        "Primary nav items stacked with equal spacing.",
+        "Current user mini-profile anchored at the bottom."
+      ],
+      "nav_item": {
+        "layout": "Horizontal row: icon on the left, label on the right.",
+        "spacing": "12px between icon and label; 12px vertical padding; 16px left-right padding.",
+        "typography": "14px medium for labels.",
+        "default_state": "Text in neutral gray (#5F6473), icon in matching neutral, transparent background.",
+        "active_state": "Label in brand primary, icon in brand primary, pill indicator bar or rounded capsule with brand blue and a subtle glow."
+      },
+      "logo_lockup": {
+        "layout": "Circular brand mark on the left with product name text on the right.",
+        "spacing": "8px between logo mark and wordmark.",
+        "treatment": "Use brand primary for the mark and type; keep it light and minimal."
+      }
+    },
+    "header_band_top": {
+      "description": "Top band with 'Live broadcasts' avatar rail on the left and 'Search course' on the right.",
+      "layout": {
+        "orientation": "Two-column horizontal layout: left block ~55%, right block ~45%.",
+        "alignment": "Vertically center-aligned within the band with 24px vertical padding."
+      }
+    },
+    "avatar_chip": {
+      "description": "Circular avatar with dual-ring highlight used for live broadcasts and user listing.",
+      "shape": "Circle with 999px radius.",
+      "states": {
+        "default": "Outer ring in brand primary with inner white ring and avatar photo inside.",
+        "active": "Increase outer ring thickness and add a very subtle shadow.",
+        "inactive": "Gray or soft neutral ring with lower opacity."
+      },
+      "spacing": "8px between avatar chips in a horizontal rail."
+    },
+    "chip_button": {
+      "description": "Pill-shaped secondary button such as 'More' near live broadcasts.",
+      "shape": "Pill radius (999px).",
+      "padding": "8px vertical, 20px horizontal.",
+      "typography": "14px medium.",
+      "default_state": "Soft neutral background (#F3F5FF), text in #304DB5 or #5F6473.",
+      "hover_state": "Slightly darker background and subtle shadow.",
+      "usage": "Secondary actions that complement primary CTAs but are less prominent."
+    },
+    "search_bar": {
+      "description": "Hero search for courses at the top-right.",
+      "structure": "Label 'Search course' above a pill input field with a CTA button on the right.",
+      "input_field": {
+        "shape": "Full pill radius.",
+        "background": "#F5F7FF",
+        "placeholder_text": "Muted gray (#9CA3B5), 14px.",
+        "icon": "Left-aligned search icon inside the input, 16px.",
+        "padding": "12px vertical, 20px horizontal (including icon)."
+      },
+      "primary_button": {
+        "label": "Search",
+        "background": "Brand primary gradient from #304DB5 to #5E7BFF.",
+        "text_color": "#FFFFFF",
+        "shadow": "0 12px 24px rgba(35, 76, 200, 0.35)",
+        "padding": "12px vertical, 24px horizontal.",
+        "shape": "Pill radius.",
+        "hover_state": "Slightly brighter gradient and stronger shadow.",
+        "focus_state": "Add 2px soft outer glow in primary_light."
+      },
+      "spacing": "16px horizontal gap between text field and button."
+    },
+    "section_header": {
+      "description": "Reusable pattern for rows like 'My courses', 'My progress', and 'Popular lectures'.",
+      "layout": "Left-aligned title, optional right-aligned link action such as 'View all'.",
+      "typography": {
+        "title": "20–24px bold.",
+        "action_link": "14px medium in brand primary."
+      },
+      "spacing": "16px below the header before the content block."
+    },
+    "course_card": {
+      "description": "Primary visual unit representing a course within 'My courses'.",
+      "container": {
+        "background": "Soft pastel gradient (card_tinted).",
+        "radius": 24,
+        "padding": 24,
+        "shadow": "card elevation",
+        "width": "Fixed width for carousel-like row; consistent height across cards."
+      },
+      "content_structure": [
+        "Course title at the top left.",
+        "Short course description below the title.",
+        "Progress meta (e.g., 08/12) left-aligned bottom.",
+        "Progress bar at the bottom spanning most of the card width.",
+        "Compact chevron icon on the right side to indicate navigation."
+      ],
+      "progress_bar": {
+        "track_color": "#EDF0FB",
+        "fill_color": "#304DB5",
+        "height": 4,
+        "radius": 999,
+        "padding_top": 12
+      },
+      "typography": {
+        "title": "16px semi-bold, text_primary.",
+        "subtitle": "14px regular, text_secondary.",
+        "meta": "12px, text_secondary."
+      }
+    },
+    "add_course_card": {
+      "description": "Minimal card at the end of the course carousel used to add a new course.",
+      "container": {
+        "background": "#F5F7FF",
+        "radius": 24,
+        "border": "1px dashed rgba(48,77,181,0.25)",
+        "content_alignment": "Centered both vertically and horizontally."
+      },
+      "content": "Vertical stack: outlined plus icon and 'Add' label in brand primary."
+    },
+    "summary_widget_progress": {
+      "description": "Card under 'My progress' showing total hours and donut chart.",
+      "container": {
+        "background": "#FFFFFF",
+        "radius": 24,
+        "padding": 24,
+        "shadow": "card elevation",
+        "layout": "Two-column internal grid: left circular chart, right stats and dropdown."
+      },
+      "header_row": {
+        "left_label": "Widget title such as 'Total hours spent' (14px medium).",
+        "right_control": "Compact pill dropdown with current period label and caret icon."
+      },
+      "donut_chart": {
+        "rings": "Use 3–4 concentric rings in different pastel blues/purples.",
+        "inner_label": "Numeric KPI in center (e.g., 134) in 24px bold.",
+        "stroke_caps": "Rounded stroke ends for a soft look."
+      },
+      "stat_stack": {
+        "items": "Each stat line: bold primary number (e.g., 75/115) and small label below (e.g., Visited lectures).",
+        "spacing": "12px vertical gap between stat lines."
+      }
+    },
+    "list_card_media": {
+      "description": "Horizontally oriented media cards for 'Popular lectures'.",
+      "container": {
+        "background": "#FFFFFF",
+        "radius": 24,
+        "padding": 16,
+        "shadow": "card elevation",
+        "layout": "Horizontal flex: avatar thumbnail, text stack, trailing play button.",
+        "gap": 16
+      },
+      "avatar": {
+        "shape": "Rounded rectangle or circle with 12–16px radius.",
+        "size": 40
+      },
+      "text_block": {
+        "title": "14px medium in text_primary.",
+        "meta": "12px regular in text_muted (time duration and icons).",
+        "spacing": "4px gap between title and meta."
+      },
+      "play_button": {
+        "shape": "Circular, 40px.",
+        "background": "#F5F7FF",
+        "icon_color": "#304DB5",
+        "shadow": "Soft drop shadow to signal clickability.",
+        "hover_state": "Slight increase in background brightness and a subtle scale-up."
+      },
+      "stacking": "Arrange 3–4 list_card_media vertically with 12–16px gap between cards."
+    },
+    "dropdown_pill": {
+      "description": "Compact dropdown used for date ranges (e.g., June 2020).",
+      "shape": "Pill radius with subtle shadow.",
+      "background": "#F5F7FF",
+      "border": "None or 1px soft stroke (#E2E6FB).",
+      "padding": "6px vertical, 12px horizontal.",
+      "icon": "Chevron-down at the right end, 12–14px.",
+      "text_style": "12–14px medium in text_secondary."
+    },
+    "footer_profile": {
+      "description": "User profile summary anchored at the bottom-left of the sidebar.",
+      "layout": "Avatar on the left, text stack (name + role) on the right.",
+      "avatar": {
+        "size": 32,
+        "shape": "Circle",
+        "border": "Optional subtle primary ring."
+      },
+      "typography": {
+        "name": "14px medium.",
+        "role": "12px muted gray."
+      },
+      "spacing": "8px between avatar and text stack; 16px padding around the block."
+    },
+    "scroll_behavior": {
+      "description": "Ensure scroll only appears on the main content when necessary.",
+      "guidelines": [
+        "Sidebar should remain fixed; only the right content column scrolls.",
+        "Sections maintain generous top and bottom padding so cards never touch shell edges.",
+        "Avoid visible scrollbars on individual cards; use full-page scroll for simplicity."
+      ]
+    },
+    "interaction_states": {
+      "focus": "Apply a 2px soft outline in primary_soft or primary_light for keyboard focus on inputs and buttons.",
+      "hover": "Increase elevation slightly, brighten backgrounds, and adjust icon/text color subtly toward brand primary.",
+      "active": "Slightly darken the button or card background and compress the shadow to indicate press state.",
+      "disabled": "Reduce opacity to ~40% and remove shadows."
+    }
+  }
+}

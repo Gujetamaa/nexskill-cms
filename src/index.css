@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    @apply m-0 font-sans text-text-primary dark:text-dark-text-primary antialiased;
+    @apply bg-white dark:bg-dark-background-shell;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Dark mode transitions for common elements */
+  html.dark {
+    color-scheme: dark;
+  }
+}
